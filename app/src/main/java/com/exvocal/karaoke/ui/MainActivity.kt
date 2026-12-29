@@ -87,7 +87,8 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.tvSubtitle.text = "by Frandi Agustian • v${BuildConfig.VERSION_NAME}"
+        binding.tvSubtitle.text = "by Frandi Agustian"
+        binding.tvTopVersion.text = "v${BuildConfig.VERSION_NAME}"
 
         setupCategories()
         setupSongList()
@@ -345,7 +346,7 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
         tvUrl.text = remoteUrl
         ivQr.setImageBitmap(QrCodeGenerator.generate(remoteUrl, 440))
 
-        AlertDialog.Builder(this)
+        AlertDialog.Builder(this, com.exvocal.karaoke.R.style.Theme_ExVocal_Dialog)
             .setTitle("QR Remote Control")
             .setView(dialogView)
             .setPositiveButton("Tutup", null)
@@ -354,10 +355,9 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
 
     private fun showDonateDialog() {
         val dialogView = layoutInflater.inflate(com.exvocal.karaoke.R.layout.dialog_donate, null)
-        AlertDialog.Builder(this)
-            .setTitle("Donasi Ex-Vocal")
+        AlertDialog.Builder(this, com.exvocal.karaoke.R.style.Theme_ExVocal_Dialog)
             .setView(dialogView)
-            .setPositiveButton("Terima Kasih", null)
+            .setPositiveButton("Tutup", null)
             .show()
     }
 
@@ -390,15 +390,12 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
     }
 
     private fun checkForUpdates(manual: Boolean) {
-        if (manual) {
-            Toast.makeText(this, "Memeriksa pembaruan di GitHub...", Toast.LENGTH_SHORT).show()
-        }
         lifecycleScope.launch {
             when (val result = GitHubUpdater.checkForUpdate()) {
                 is UpdateCheckResult.UpdateAvailable -> showUpdateDialog(result.release)
                 is UpdateCheckResult.UpToDate -> {
                     if (manual) {
-                        AlertDialog.Builder(this@MainActivity)
+                        AlertDialog.Builder(this@MainActivity, com.exvocal.karaoke.R.style.Theme_ExVocal_Dialog)
                             .setTitle("Ex-Vocal Sudah Terbaru")
                             .setMessage("Anda menggunakan versi terbaru (v${result.currentVersion}).")
                             .setPositiveButton("OK", null)
@@ -428,7 +425,7 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
 
         tvMsg.text = "Versi baru ${release.tagName} (${release.releaseName}) tersedia ($sizeMb).\n\nCatatan rilis:\n${release.changelog}"
 
-        val dialog = AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this, com.exvocal.karaoke.R.style.Theme_ExVocal_Dialog)
             .setTitle("Update Ex-Vocal Tersedia")
             .setView(dialogView)
             .setPositiveButton("Update Sekarang", null)

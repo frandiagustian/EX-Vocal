@@ -226,8 +226,13 @@ class PlayerActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener
                     super.onPageFinished(view, url)
                     if (url != null && url.contains("youtube.com/watch")) {
                         view?.evaluateJavascript(buildCleanWatchJs(), null)
-                        handler.postDelayed({ performTrustedTapOnWebView() }, 1200L)
-                        handler.postDelayed({ performTrustedTapOnWebView() }, 2500L)
+                        for (delay in listOf(800L, 1600L, 2600L, 4000L)) {
+                            handler.postDelayed({
+                                if (isYouTubeMode && binding.youtubeWebView.visibility == View.VISIBLE) {
+                                    binding.youtubeWebView.evaluateJavascript(buildCleanWatchJs(), null)
+                                }
+                            }, delay)
+                        }
                     }
                 }
             }
@@ -520,6 +525,24 @@ class PlayerActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener
         }
 
         @JavascriptInterface
+        fun tapElementAt(cssX: Float, cssY: Float) {
+            runOnUiThread {
+                val wv = binding.youtubeWebView
+                if (wv.visibility != View.VISIBLE) return@runOnUiThread
+                val density = resources.displayMetrics.density
+                val px = (cssX * density).coerceIn(1f, (wv.width - 1).coerceAtLeast(1).toFloat())
+                val py = (cssY * density).coerceIn(1f, (wv.height - 1).coerceAtLeast(1).toFloat())
+                val downTime = SystemClock.uptimeMillis()
+                val down = MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, px, py, 0)
+                val up = MotionEvent.obtain(downTime, downTime + 40, MotionEvent.ACTION_UP, px, py, 0)
+                wv.dispatchTouchEvent(down)
+                wv.dispatchTouchEvent(up)
+                down.recycle()
+                up.recycle()
+            }
+        }
+
+        @JavascriptInterface
         fun onPlayerError(code: Int) {
             runOnUiThread {
                 binding.playerLoading.visibility = View.GONE
@@ -637,8 +660,12 @@ class PlayerActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener
             }
             var unmutes = document.querySelectorAll('.ytp-unmute, .ytm-unmute-button, ytm-unmute-button, [aria-label*="Unmute" i], [aria-label*="unmute" i], [aria-label*="suara" i], [aria-label*="Aktifkan" i], [class*="unmute"]');
             unmutes.forEach(function(btn) {
+              var r = btn.getBoundingClientRect();
+              if (r.width > 0 && r.height > 0 && !btn.__exTapped) {
+                btn.__exTapped = true;
+                AndroidBridge.tapElementAt(r.left + r.width / 2, r.top + r.height / 2);
+              }
               try { btn.click(); } catch(e) {}
-              try { btn.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true})); } catch(e) {}
             });
             var playBtn = document.querySelector('.ytp-large-play-button, .player-control-play-pause-icon');
             if (playBtn && v && v.paused && !v.__exVocalUserPaused) playBtn.click();

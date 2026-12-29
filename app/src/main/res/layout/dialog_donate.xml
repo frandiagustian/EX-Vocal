@@ -1,43 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/bg_secondary">
+    android:background="@color/bg_secondary"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="14dp">
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <ImageView
+        android:id="@+id/ivDonateQr"
+        android:layout_width="210dp"
+        android:layout_height="245dp"
+        android:background="#FFFFFF"
+        android:contentDescription="QRIS Donasi"
+        android:padding="4dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/qris_donate" />
+
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:padding="14dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Donasi Dukung Ex-Vocal"
-            android:textColor="@color/accent_gold"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:gravity="center"
-            android:text="Scan QRIS di bawah ini untuk mendukung pengembangan Ex-Vocal."
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
-
-        <ImageView
-            android:id="@+id/ivDonateQr"
-            android:layout_width="wrap_content"
-            android:layout_height="210dp"
-            android:layout_marginTop="10dp"
-            android:adjustViewBounds="true"
-            android:background="#FFFFFF"
-            android:contentDescription="QRIS Donasi"
-            android:padding="6dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/qris_donate" />
-    </LinearLayout>
-</ScrollView>
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Scan QRIS untuk mendukung Ex-Vocal"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+</LinearLayout>

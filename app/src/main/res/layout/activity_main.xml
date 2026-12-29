@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_primary"
     android:orientation="horizontal">
 
-    <!-- Left Icon-Rail Sidebar (tanpa logo mic, tanpa Update, tanpa Donasi) -->
+    <!-- Left Icon-Rail Sidebar (tanpa logo, tanpa Update, tanpa Donasi, tanpa QR Remote) -->
     <LinearLayout
         android:id="@+id/sidebar"
         android:layout_width="80dp"
@@ -69,22 +70,10 @@
             android:id="@+id/navLocal"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginBottom="6dp"
             android:background="@drawable/bg_tv_nav_item"
             android:focusable="true"
             android:gravity="center"
             android:text="💾\nUSB/Lokal"
-            android:textColor="@color/text_primary"
-            android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/navQrRemote"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:background="@drawable/bg_tv_nav_item"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="📱\nQR Remote"
             android:textColor="@color/text_primary"
             android:textSize="11sp" />
     </LinearLayout>
@@ -96,39 +85,42 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <!-- Top Header Bar -->
-        <LinearLayout
+        <!-- Top Header Bar (ConstraintLayout agar semua tombol sejajar sempurna) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="64dp"
             android:background="@color/bg_secondary"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
             android:paddingHorizontal="14dp">
 
             <ImageView
-                android:layout_width="118dp"
-                android:layout_height="42dp"
+                android:id="@+id/ivHeaderLogo"
+                android:layout_width="138dp"
+                android:layout_height="38dp"
                 android:contentDescription="@string/app_name"
-                android:scaleType="fitCenter"
-                android:src="@drawable/tv_banner" />
+                android:scaleType="fitStart"
+                android:src="@drawable/tv_banner"
+                app:layout_constraintBottom_toTopOf="@id/tvSubtitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed" />
 
             <TextView
                 android:id="@+id/tvSubtitle"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="by Frandi Agustian • v1.0.1"
+                android:layout_marginStart="6dp"
+                android:text="by Frandi Agustian"
                 android:textColor="@color/text_secondary"
-                android:textSize="11sp" />
+                android:textSize="10sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="@id/ivHeaderLogo"
+                app:layout_constraintTop_toBottomOf="@id/ivHeaderLogo" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnTopQr"
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
-                android:layout_marginEnd="8dp"
+                android:layout_marginEnd="10dp"
                 android:background="@drawable/bg_btn_purple"
                 android:focusable="true"
                 android:minWidth="0dp"
@@ -138,7 +130,10 @@
                 android:textAllCaps="false"
                 android:textColor="@color/text_primary"
                 android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@id/btnTopUpdate"
+                app:layout_constraintEnd_toStartOf="@id/tvClock"
+                app:layout_constraintTop_toTopOf="@id/btnTopUpdate" />
 
             <TextView
                 android:id="@+id/tvClock"
@@ -147,7 +142,10 @@
                 android:layout_marginEnd="10dp"
                 android:text="21:30:00"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="@id/btnTopUpdate"
+                app:layout_constraintEnd_toStartOf="@id/btnTopDonate"
+                app:layout_constraintTop_toTopOf="@id/btnTopUpdate" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnTopDonate"
@@ -163,23 +161,43 @@
                 android:textAllCaps="false"
                 android:textColor="@color/accent_gold"
                 android:textSize="12sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@id/btnTopUpdate"
+                app:layout_constraintEnd_toStartOf="@id/btnTopUpdate"
+                app:layout_constraintTop_toTopOf="@id/btnTopUpdate" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnTopUpdate"
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_tv_card"
+                android:drawableStart="@drawable/ic_update_cloud"
+                android:drawablePadding="6dp"
                 android:focusable="true"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
                 android:paddingHorizontal="12dp"
-                android:text="⬇ Update"
+                android:text="Update"
                 android:textAllCaps="false"
                 android:textColor="@color/accent_cyan"
                 android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvTopVersion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="v1.0.2"
+                android:textColor="@color/text_muted"
+                android:textSize="9sp"
+                app:layout_constraintEnd_toEndOf="@id/btnTopUpdate"
+                app:layout_constraintStart_toStartOf="@id/btnTopUpdate"
+                app:layout_constraintTop_toBottomOf="@id/btnTopUpdate" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- Middle Content + Right Queue Panel -->
         <LinearLayout
@@ -366,11 +384,13 @@
                             android:layout_width="wrap_content"
                             android:layout_height="32dp"
                             android:background="@drawable/bg_tv_card"
+                            android:drawableStart="@drawable/ic_arrow_back"
+                            android:drawablePadding="6dp"
                             android:focusable="true"
                             android:minWidth="0dp"
                             android:minHeight="0dp"
                             android:paddingHorizontal="12dp"
-                            android:text="⬅ Kembali"
+                            android:text="Kembali"
                             android:textAllCaps="false"
                             android:textColor="@color/text_primary"
                             android:textSize="12sp"
@@ -454,8 +474,17 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:text="♪"
+                            android:textColor="@color/accent_purple"
+                            android:textSize="42sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
                             android:gravity="center"
-                            android:text="♪\nAntrian kosong.\nTambahkan lagu dari pencarian."
+                            android:text="Antrian kosong.\nTambahkan lagu dari pencarian."
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -472,7 +501,7 @@
                     android:minHeight="0dp"
                     android:text="🗑 Kosongkan"
                     android:textAllCaps="false"
-                    android:textColor="@color/accent_pink"
+                    android:textColor="#C084FC"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>

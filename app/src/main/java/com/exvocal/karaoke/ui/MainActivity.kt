@@ -44,6 +44,7 @@ import androidx.media3.common.Player
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.source.MergingMediaSource
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.recyclerview.widget.GridLayoutManager
@@ -290,6 +291,11 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
 
         binding.fullscreenVideoSlot.addView(youtubeWebView)
         binding.fullscreenVideoSlot.addView(playerView)
+        binding.heroVideoSlot.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            if (!isFullscreenMode && currentSong != null && currentTab == Tab.HOME) {
+                positionMiniVideoOverHero()
+            }
+        }
     }
 
     private fun hideSystemBars() {
@@ -602,8 +608,14 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
                     val dataSourceFactory = DefaultHttpDataSource.Factory()
                         .setUserAgent(resolved.userAgent)
                         .setAllowCrossProtocolRedirects(true)
-                    val mediaSource = DefaultMediaSourceFactory(dataSourceFactory)
-                        .createMediaSource(MediaItem.fromUri(resolved.url))
+                    val mediaFactory = DefaultMediaSourceFactory(dataSourceFactory)
+                    val mediaSource = if (!resolved.audioUrl.isNullOrBlank()) {
+                        val videoSrc = mediaFactory.createMediaSource(MediaItem.fromUri(resolved.videoUrl))
+                        val audioSrc = mediaFactory.createMediaSource(MediaItem.fromUri(resolved.audioUrl))
+                        MergingMediaSource(videoSrc, audioSrc)
+                    } else {
+                        mediaFactory.createMediaSource(MediaItem.fromUri(resolved.videoUrl))
+                    }
 
                     exoPlayer?.apply {
                         setMediaSource(mediaSource)

@@ -293,7 +293,7 @@ class PlayerActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener
                         .setUserAgent(resolved.userAgent)
                         .setAllowCrossProtocolRedirects(true)
                     val mediaSource = DefaultMediaSourceFactory(dataSourceFactory)
-                        .createMediaSource(MediaItem.fromUri(resolved.url))
+                        .createMediaSource(MediaItem.fromUri(resolved.videoUrl))
 
                     exoPlayer?.apply {
                         setMediaSource(mediaSource)

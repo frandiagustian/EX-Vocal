@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ex-Vocal</string>
+    <string name="app_tagline">Karaoke YouTube Gratis untuk STB TV</string>
+    <string name="search_hint">Ketik judul lagu atau artis...</string>
+    <string name="play_now">Putar</string>
+    <string name="add_queue">+ Antrian</string>
+</resources>

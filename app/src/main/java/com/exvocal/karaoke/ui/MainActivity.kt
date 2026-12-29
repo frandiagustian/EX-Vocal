@@ -93,6 +93,7 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
     private var isYouTubeMode = false
     private var isCurrentlyPlaying = false
     private var isFullscreenMode = false
+    private var isReparenting = false
     private var lyrics: List<LyricLine> = emptyList()
 
     private val clockFormat = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
@@ -288,10 +289,12 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
     }
 
     private fun attachVideoViewsTo(target: FrameLayout) {
+        isReparenting = true
         (youtubeWebView.parent as? ViewGroup)?.removeView(youtubeWebView)
         (playerView.parent as? ViewGroup)?.removeView(playerView)
         target.addView(youtubeWebView)
         target.addView(playerView)
+        mainHandler.postDelayed({ isReparenting = false }, 700L)
     }
 
     private fun applyResponsiveLayout() {
@@ -448,7 +451,10 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
 
         binding.btnOverlayClose.setOnClickListener { showBackSearchSidebar(false) }
         binding.btnOverlayExitHome.setOnClickListener { minimizeToBeranda() }
-        binding.btnOverlayPlayPause.setOnClickListener { togglePlayPause() }
+        binding.btnPlayerSearchClear.setOnClickListener {
+            binding.etPlayerSearch.setText("")
+            binding.etPlayerSearch.requestFocus()
+        }
         binding.btnPlayerSearchGo.setOnClickListener { performOverlaySearch() }
         binding.etPlayerSearch.setOnEditorActionListener { _, actionId, event ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH ||
@@ -597,6 +603,7 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
     }
 
     private fun enterFullscreenMode() {
+        val wasPlaying = isCurrentlyPlaying
         isFullscreenMode = true
         binding.heroVideoSlot.visibility = View.GONE
         binding.heroDefaultBrand.visibility = View.VISIBLE
@@ -604,9 +611,17 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
         binding.fullscreenPlayerLayer.visibility = View.VISIBLE
         binding.pauseQueueOverlay.visibility = View.GONE
         binding.backSidebarOverlay.visibility = View.GONE
+        if (wasPlaying) {
+            if (isYouTubeMode) {
+                youtubeWebView.evaluateJavascript("var v=document.querySelector('video');if(v&&v.paused)v.play();", null)
+            } else {
+                exoPlayer?.play()
+            }
+        }
     }
 
     private fun minimizeToBeranda() {
+        val wasPlaying = isCurrentlyPlaying
         isFullscreenMode = false
         binding.fullscreenPlayerLayer.visibility = View.GONE
         binding.pauseQueueOverlay.visibility = View.GONE
@@ -618,6 +633,14 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
             attachVideoViewsTo(binding.heroVideoSlot)
             binding.heroDefaultBrand.visibility = View.GONE
             binding.heroVideoSlot.visibility = View.VISIBLE
+            if (wasPlaying) {
+                isCurrentlyPlaying = true
+                if (isYouTubeMode) {
+                    youtubeWebView.evaluateJavascript("var v=document.querySelector('video');if(v){v.__exVocalUserPaused=false;v.play();}", null)
+                } else {
+                    exoPlayer?.play()
+                }
+            }
         }
         updateHeroAndMiniBar()
     }
@@ -653,6 +676,7 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
 
     private fun onPlaybackStateUpdated(isPlaying: Boolean) {
         runOnUiThread {
+            if (!isPlaying && isReparenting) return@runOnUiThread
             isCurrentlyPlaying = isPlaying
             updateHeroAndMiniBar()
             if (isFullscreenMode) {
@@ -747,7 +771,7 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
     private fun updateHeroAndMiniBar() {
         val song = currentSong
         if (song != null) {
-            binding.tvHeroTitle.text = if (isCurrentlyPlaying) "♪ Sedang Diputar" else "⏸ Dijeda"
+            binding.tvHeroTitle.text = if (isCurrentlyPlaying) "♪ Sedang Memutar" else "⏸ Dijeda"
             binding.tvHeroSub.text = "${song.title} — ${song.artist}\nKlik video di kanan untuk kembali ke layar penuh."
         } else {
             binding.tvHeroTitle.text = "Selamat Datang di Ex-Vocal Karaoke"
@@ -1095,6 +1119,10 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
               if (!v.__exVocalHooked) {
                 v.__exVocalHooked = true;
                 v.play().catch(function(){});
+                if (!v.paused) {
+                  v.__exVocalUserPaused = false;
+                  AndroidBridge.onStateChanged(1);
+                }
                 v.addEventListener('play', function() { v.__exVocalUserPaused = false; AndroidBridge.onStateChanged(1); });
                 v.addEventListener('pause', function() { v.__exVocalUserPaused = true; AndroidBridge.onStateChanged(2); });
                 v.addEventListener('ended', function() { AndroidBridge.onStateChanged(0); });

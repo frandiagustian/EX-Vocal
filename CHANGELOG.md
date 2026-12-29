@@ -1,5 +1,14 @@
 # Changelog Ex-Vocal
 
+## v1.0.4 (2026-12-29)
+- **Pemutar & Navigasi Beranda**:
+  - Memastikan pemutaran lagu langsung masuk ke mode layar penuh (fullscreen), termasuk saat menekan tombol `Next`.
+  - Memperbaiki transisi video ke kolom Beranda agar tidak terjeda saat pindah tampilan: status menampilkan `Sedang Memutar` dan tombol footer berubah menjadi `Pause` saat video berjalan.
+  - Pada overlay Back di mode fullscreen: menambahkan tombol `Hapus` sebelum kolom pencarian, mengubah hint pencarian menjadi `Cari Judul Lagu atau Artis`, dan menghapus tombol `Play/Pause` setelah tombol `Cari`.
+- **Logo & Ikon**:
+  - Memperbesar logo `Ex-Vocal` di header dan Beranda tanpa background tambahan.
+  - Menyeragamkan ukuran dan proporsi ikon installer `Ex-Vocal` dengan ikon navigasi `Ex-TV`.
+
 ## v1.0.3 (2026-12-29)
 - **Pemutar Berkelanjutan (Seamless Beranda & Fullscreen)**:
   - Tombol `Beranda` saat memutar lagu tidak lagi mematikan musik; video tetap berjalan dan tampil di kolom Selamat Datang pada Beranda, serta otomatis mengosongkan kolom pencarian.

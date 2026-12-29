@@ -11,8 +11,8 @@ android {
         applicationId = "com.exvocal.karaoke"
         minSdk = 23
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
 
         buildConfigField("String", "GITHUB_OWNER", "\"frandiagustian\"")
         buildConfigField("String", "GITHUB_REPO", "\"EX-Vocal\"")

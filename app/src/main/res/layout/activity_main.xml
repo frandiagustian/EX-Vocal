@@ -100,8 +100,9 @@
 
                 <ImageView
                     android:id="@+id/ivHeaderLogo"
-                    android:layout_width="138dp"
-                    android:layout_height="38dp"
+                    android:layout_width="172dp"
+                    android:layout_height="44dp"
+                    android:background="@android:color/transparent"
                     android:contentDescription="@string/app_name"
                     android:scaleType="fitStart"
                     android:src="@drawable/tv_banner"
@@ -197,7 +198,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="v1.0.3"
+                    android:text="v1.0.4"
                     android:textColor="@color/text_muted"
                     android:textSize="9sp"
                     app:layout_constraintEnd_toEndOf="@id/btnTopUpdate"
@@ -325,10 +326,11 @@
                                         android:orientation="vertical">
 
                                         <ImageView
-                                            android:layout_width="150dp"
-                                            android:layout_height="80dp"
+                                            android:layout_width="176dp"
+                                            android:layout_height="84dp"
+                                            android:background="@android:color/transparent"
                                             android:contentDescription="@string/app_name"
-                                            android:scaleType="centerCrop"
+                                            android:scaleType="fitCenter"
                                             android:src="@drawable/tv_banner" />
 
                                         <TextView
@@ -833,6 +835,22 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPlayerSearchClear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_tv_card"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:text="Hapus"
+                    android:textAllCaps="false"
+                    android:textColor="#C084FC"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
                 <EditText
                     android:id="@+id/etPlayerSearch"
                     android:layout_width="0dp"
@@ -840,7 +858,7 @@
                     android:layout_weight="1"
                     android:background="@drawable/bg_tv_card"
                     android:focusable="true"
-                    android:hint="Cari lagu YouTube (cth: Rhoma Irama)..."
+                    android:hint="Cari Judul Lagu atau Artis"
                     android:imeOptions="actionSearch"
                     android:inputType="text"
                     android:maxLines="1"
@@ -864,21 +882,6 @@
                     android:textColor="#FFFFFF"
                     android:textSize="13sp"
                     android:textStyle="bold" />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnOverlayPlayPause"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/bg_tv_card"
-                    android:focusable="true"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:paddingHorizontal="12dp"
-                    android:text="⏯ Play/Pause"
-                    android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    android:textSize="12sp" />
 
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnOverlayClose"

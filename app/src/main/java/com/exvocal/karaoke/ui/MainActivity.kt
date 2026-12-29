@@ -87,8 +87,7 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.tvSubtitle.text = "by Frandi Agustian"
-        binding.tvTopVersion.text = "v${BuildConfig.VERSION_NAME}"
+        binding.tvSubtitle.text = "by Frandi Agustian • v${BuildConfig.VERSION_NAME}"
 
         setupCategories()
         setupSongList()
@@ -176,6 +175,10 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
 
     private fun setupNavigationAndActions() {
         binding.navHome.setOnClickListener { showTab(Tab.HOME) }
+        binding.navSearch.setOnClickListener {
+            showTab(Tab.SEARCH)
+            binding.etSearch.requestFocus()
+        }
         binding.navTopIndo.setOnClickListener {
             showTab(Tab.TOP_INDO)
             performYouTubeSearch("Karaoke Pop Indonesia Terpopuler", "Top Karaoke Indonesia")
@@ -188,12 +191,10 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
             showTab(Tab.LOCAL)
             requestStorageAndScan()
         }
-        binding.navDonate.setOnClickListener { showDonateDialog() }
-        binding.navUpdate.setOnClickListener { checkForUpdates(manual = true) }
-
         binding.btnTopQr.setOnClickListener { showQrRemoteDialog() }
         binding.btnTopDonate.setOnClickListener { showDonateDialog() }
         binding.btnTopUpdate.setOnClickListener { checkForUpdates(manual = true) }
+        binding.btnBackHome.setOnClickListener { showTab(Tab.HOME) }
 
         binding.btnQueueClear.setOnClickListener {
             KaraokeRepository.clearQueue()

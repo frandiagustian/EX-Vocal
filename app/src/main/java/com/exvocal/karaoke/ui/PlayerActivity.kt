@@ -5,7 +5,9 @@ import android.content.Context
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
@@ -224,6 +226,8 @@ class PlayerActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener
                     super.onPageFinished(view, url)
                     if (url != null && url.contains("youtube.com/watch")) {
                         view?.evaluateJavascript(buildCleanWatchJs(), null)
+                        handler.postDelayed({ performTrustedTapOnWebView() }, 1200L)
+                        handler.postDelayed({ performTrustedTapOnWebView() }, 2500L)
                     }
                 }
             }
@@ -526,6 +530,20 @@ class PlayerActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener
                 ).show()
             }
         }
+    }
+
+    private fun performTrustedTapOnWebView() {
+        val wv = binding.youtubeWebView
+        if (wv.visibility != View.VISIBLE) return
+        val downTime = SystemClock.uptimeMillis()
+        val x = 150f
+        val y = 140f
+        val down = MotionEvent.obtain(downTime, downTime, MotionEvent.ACTION_DOWN, x, y, 0)
+        val up = MotionEvent.obtain(downTime, downTime + 50, MotionEvent.ACTION_UP, x, y, 0)
+        wv.dispatchTouchEvent(down)
+        wv.dispatchTouchEvent(up)
+        down.recycle()
+        up.recycle()
     }
 
     private fun buildCleanWatchJs(): String = """

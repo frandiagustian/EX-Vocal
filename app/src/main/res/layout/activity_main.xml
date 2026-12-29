@@ -100,12 +100,12 @@
 
                 <ImageView
                     android:id="@+id/ivHeaderLogo"
-                    android:layout_width="172dp"
+                    android:layout_width="176dp"
                     android:layout_height="44dp"
                     android:background="@android:color/transparent"
                     android:contentDescription="@string/app_name"
                     android:scaleType="fitStart"
-                    android:src="@drawable/tv_banner"
+                    android:src="@drawable/tv_banner_nobg"
                     app:layout_constraintBottom_toTopOf="@id/tvSubtitle"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -331,7 +331,7 @@
                                             android:background="@android:color/transparent"
                                             android:contentDescription="@string/app_name"
                                             android:scaleType="fitCenter"
-                                            android:src="@drawable/tv_banner" />
+                                            android:src="@drawable/tv_banner_nobg" />
 
                                         <TextView
                                             android:layout_width="wrap_content"
@@ -623,7 +623,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Fullscreen Player Layer (Seamless transition to/from Beranda) -->
+    <!-- Fullscreen / Mini-Video Layer (tidak pernah detach WebView agar video tetap jalan mulus!) -->
     <FrameLayout
         android:id="@+id/fullscreenPlayerLayer"
         android:layout_width="match_parent"

@@ -34,6 +34,9 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
@@ -285,16 +288,37 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
             })
         }
 
-        attachVideoViewsTo(binding.fullscreenVideoSlot)
+        binding.fullscreenVideoSlot.addView(youtubeWebView)
+        binding.fullscreenVideoSlot.addView(playerView)
     }
 
-    private fun attachVideoViewsTo(target: FrameLayout) {
-        isReparenting = true
-        (youtubeWebView.parent as? ViewGroup)?.removeView(youtubeWebView)
-        (playerView.parent as? ViewGroup)?.removeView(playerView)
-        target.addView(youtubeWebView)
-        target.addView(playerView)
-        mainHandler.postDelayed({ isReparenting = false }, 700L)
+    private fun hideSystemBars() {
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(WindowInsetsCompat.Type.systemBars())
+    }
+
+    private fun showSystemBars() {
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        controller.show(WindowInsetsCompat.Type.systemBars())
+    }
+
+    private fun positionMiniVideoOverHero() {
+        if (isFullscreenMode || currentSong == null || currentTab != Tab.HOME) return
+        val w = binding.heroVideoSlot.width
+        val h = binding.heroVideoSlot.height
+        if (w <= 0 || h <= 0) return
+
+        val heroLoc = IntArray(2)
+        val layerLoc = IntArray(2)
+        binding.heroVideoSlot.getLocationInWindow(heroLoc)
+        binding.fullscreenPlayerLayer.getLocationInWindow(layerLoc)
+
+        val lp = FrameLayout.LayoutParams(w, h).apply {
+            leftMargin = heroLoc[0] - layerLoc[0]
+            topMargin = heroLoc[1] - layerLoc[1]
+        }
+        binding.fullscreenVideoSlot.layoutParams = lp
     }
 
     private fun applyResponsiveLayout() {
@@ -539,14 +563,22 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
         if (tab == Tab.HOME) {
             binding.homeContainer.visibility = View.VISIBLE
             binding.listContainer.visibility = View.GONE
+            if (!isFullscreenMode && currentSong != null) {
+                binding.fullscreenPlayerLayer.visibility = View.VISIBLE
+                binding.heroVideoSlot.post { positionMiniVideoOverHero() }
+            }
         } else {
             binding.homeContainer.visibility = View.GONE
             binding.listContainer.visibility = View.VISIBLE
+            if (!isFullscreenMode) {
+                binding.fullscreenPlayerLayer.visibility = View.GONE
+            }
         }
     }
 
     private fun playSongFullscreen(song: Song) {
         currentSong = song
+        isCurrentlyPlaying = true
         KaraokeRepository.currentPlayingSong = song
         enterFullscreenMode()
 
@@ -603,51 +635,52 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
     }
 
     private fun enterFullscreenMode() {
-        val wasPlaying = isCurrentlyPlaying
         isFullscreenMode = true
+        hideSystemBars()
         binding.heroVideoSlot.visibility = View.GONE
         binding.heroDefaultBrand.visibility = View.VISIBLE
-        attachVideoViewsTo(binding.fullscreenVideoSlot)
+        binding.fullscreenPlayerLayer.setBackgroundColor(Color.BLACK)
+        binding.fullscreenPlayerLayer.isClickable = true
+        binding.fullscreenVideoSlot.layoutParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT
+        )
+        binding.fullscreenVideoSlot.setOnClickListener(null)
+        binding.fullscreenVideoSlot.isClickable = false
         binding.fullscreenPlayerLayer.visibility = View.VISIBLE
         binding.pauseQueueOverlay.visibility = View.GONE
         binding.backSidebarOverlay.visibility = View.GONE
-        if (wasPlaying) {
-            if (isYouTubeMode) {
-                youtubeWebView.evaluateJavascript("var v=document.querySelector('video');if(v&&v.paused)v.play();", null)
-            } else {
-                exoPlayer?.play()
-            }
-        }
     }
 
     private fun minimizeToBeranda() {
-        val wasPlaying = isCurrentlyPlaying
         isFullscreenMode = false
-        binding.fullscreenPlayerLayer.visibility = View.GONE
+        showSystemBars()
         binding.pauseQueueOverlay.visibility = View.GONE
         binding.backSidebarOverlay.visibility = View.GONE
+        binding.lyricsContainer.visibility = View.GONE
+        binding.playerLoading.visibility = View.GONE
         binding.etSearch.setText("")
-        showTab(Tab.HOME)
 
         if (currentSong != null) {
-            attachVideoViewsTo(binding.heroVideoSlot)
+            binding.fullscreenPlayerLayer.setBackgroundColor(Color.TRANSPARENT)
+            binding.fullscreenPlayerLayer.isClickable = false
+            binding.fullscreenPlayerLayer.visibility = View.VISIBLE
             binding.heroDefaultBrand.visibility = View.GONE
             binding.heroVideoSlot.visibility = View.VISIBLE
-            if (wasPlaying) {
-                isCurrentlyPlaying = true
-                if (isYouTubeMode) {
-                    youtubeWebView.evaluateJavascript("var v=document.querySelector('video');if(v){v.__exVocalUserPaused=false;v.play();}", null)
-                } else {
-                    exoPlayer?.play()
-                }
-            }
+            binding.fullscreenVideoSlot.setOnClickListener { enterFullscreenMode() }
+            binding.fullscreenVideoSlot.isClickable = true
+        } else {
+            binding.fullscreenPlayerLayer.visibility = View.GONE
         }
+        showTab(Tab.HOME)
+        binding.heroVideoSlot.post { positionMiniVideoOverHero() }
         updateHeroAndMiniBar()
     }
 
     private fun stopPlayback() {
         isCurrentlyPlaying = false
         isFullscreenMode = false
+        showSystemBars()
         currentSong = null
         KaraokeRepository.currentPlayingSong = null
 
@@ -658,9 +691,9 @@ class MainActivity : AppCompatActivity(), QrRemoteServer.RemoteCommandListener {
         playerView.visibility = View.GONE
 
         binding.fullscreenPlayerLayer.visibility = View.GONE
+        binding.fullscreenPlayerLayer.setBackgroundColor(Color.BLACK)
         binding.heroVideoSlot.visibility = View.GONE
         binding.heroDefaultBrand.visibility = View.VISIBLE
-        attachVideoViewsTo(binding.fullscreenVideoSlot)
         updateHeroAndMiniBar()
     }
 

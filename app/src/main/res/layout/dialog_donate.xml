@@ -1,28 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@color/bg_secondary"
-    android:gravity="center_horizontal"
+    android:layout_height="match_parent"
+    android:background="#EE0A0B1A"
+    android:gravity="center"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:padding="16dp">
 
     <ImageView
         android:id="@+id/ivDonateQr"
-        android:layout_width="210dp"
-        android:layout_height="245dp"
-        android:background="#FFFFFF"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:contentDescription="QRIS Donasi"
-        android:padding="4dp"
         android:scaleType="fitCenter"
         android:src="@drawable/qris_donate" />
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnDonateClose"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:text="Scan QRIS untuk mendukung Ex-Vocal"
-        android:textColor="@color/text_secondary"
-        android:textSize="12sp" />
+        android:layout_height="38dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_btn_purple"
+        android:focusable="true"
+        android:minWidth="120dp"
+        android:paddingHorizontal="24dp"
+        android:text="OK"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:textStyle="bold" />
 </LinearLayout>

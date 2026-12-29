@@ -1,358 +1,451 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_primary"
-    android:orientation="horizontal">
+    android:background="@color/bg_primary">
 
-    <!-- Left Icon-Rail Sidebar (tanpa logo, tanpa Update, tanpa Donasi, tanpa QR Remote) -->
+    <!-- Main Dashboard UI -->
     <LinearLayout
-        android:id="@+id/sidebar"
-        android:layout_width="80dp"
+        android:id="@+id/mainDashboard"
+        android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/bg_secondary"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:paddingHorizontal="6dp"
-        android:paddingVertical="14dp">
+        android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/navHome"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="6dp"
-            android:background="@drawable/bg_tv_nav_item"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="🏠\nBeranda"
-            android:textColor="@color/text_primary"
-            android:textSize="11sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/navSearch"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="6dp"
-            android:background="@drawable/bg_tv_nav_item"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="🔍\nCari Lagu"
-            android:textColor="@color/text_primary"
-            android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/navTopIndo"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="6dp"
-            android:background="@drawable/bg_tv_nav_item"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="🔥\nTop Indo"
-            android:textColor="@color/text_primary"
-            android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/navTopDunia"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="6dp"
-            android:background="@drawable/bg_tv_nav_item"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="🌍\nTop Dunia"
-            android:textColor="@color/text_primary"
-            android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/navLocal"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:background="@drawable/bg_tv_nav_item"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="💾\nUSB/Lokal"
-            android:textColor="@color/text_primary"
-            android:textSize="11sp" />
-    </LinearLayout>
-
-    <!-- Main Right Area (Top Bar + Center/Queue + Bottom Bar) -->
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:orientation="vertical">
-
-        <!-- Top Header Bar (ConstraintLayout agar semua tombol sejajar sempurna) -->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="64dp"
-            android:background="@color/bg_secondary"
-            android:paddingHorizontal="14dp">
-
-            <ImageView
-                android:id="@+id/ivHeaderLogo"
-                android:layout_width="138dp"
-                android:layout_height="38dp"
-                android:contentDescription="@string/app_name"
-                android:scaleType="fitStart"
-                android:src="@drawable/tv_banner"
-                app:layout_constraintBottom_toTopOf="@id/tvSubtitle"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_chainStyle="packed" />
-
-            <TextView
-                android:id="@+id/tvSubtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:text="by Frandi Agustian"
-                android:textColor="@color/text_secondary"
-                android:textSize="10sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="@id/ivHeaderLogo"
-                app:layout_constraintTop_toBottomOf="@id/ivHeaderLogo" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnTopQr"
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:layout_marginEnd="10dp"
-                android:background="@drawable/bg_btn_purple"
-                android:focusable="true"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:paddingHorizontal="12dp"
-                android:text="QR Remote"
-                android:textAllCaps="false"
-                android:textColor="@color/text_primary"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@id/btnTopUpdate"
-                app:layout_constraintEnd_toStartOf="@id/tvClock"
-                app:layout_constraintTop_toTopOf="@id/btnTopUpdate" />
-
-            <TextView
-                android:id="@+id/tvClock"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
-                android:text="21:30:00"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toBottomOf="@id/btnTopUpdate"
-                app:layout_constraintEnd_toStartOf="@id/btnTopDonate"
-                app:layout_constraintTop_toTopOf="@id/btnTopUpdate" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnTopDonate"
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/bg_btn_donate"
-                android:focusable="true"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:paddingHorizontal="12dp"
-                android:text="☕ Donasi"
-                android:textAllCaps="false"
-                android:textColor="@color/accent_gold"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@id/btnTopUpdate"
-                app:layout_constraintEnd_toStartOf="@id/btnTopUpdate"
-                app:layout_constraintTop_toTopOf="@id/btnTopUpdate" />
-
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnTopUpdate"
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_tv_card"
-                android:drawableStart="@drawable/ic_update_cloud"
-                android:drawablePadding="6dp"
-                android:focusable="true"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:paddingHorizontal="12dp"
-                android:text="Update"
-                android:textAllCaps="false"
-                android:textColor="@color/accent_cyan"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/tvTopVersion"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="v1.0.2"
-                android:textColor="@color/text_muted"
-                android:textSize="9sp"
-                app:layout_constraintEnd_toEndOf="@id/btnTopUpdate"
-                app:layout_constraintStart_toStartOf="@id/btnTopUpdate"
-                app:layout_constraintTop_toBottomOf="@id/btnTopUpdate" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <!-- Middle Content + Right Queue Panel -->
+        <!-- Left Icon-Rail Sidebar -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:id="@+id/sidebar"
+            android:layout_width="80dp"
+            android:layout_height="match_parent"
+            android:background="@color/bg_secondary"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="14dp">
+
+            <TextView
+                android:id="@+id/navHome"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_tv_nav_item"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="🏠\nBeranda"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/navSearch"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_tv_nav_item"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="🔍\nCari Lagu"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/navTopIndo"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_tv_nav_item"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="🔥\nTop Indo"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/navTopDunia"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/bg_tv_nav_item"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="🌍\nTop Dunia"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/navLocal"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_tv_nav_item"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="💾\nUSB/Lokal"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Main Right Area -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:orientation="horizontal"
-            android:padding="14dp">
+            android:orientation="vertical">
 
-            <!-- Center Workspace -->
+            <!-- Top Header Bar -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:background="@color/bg_secondary"
+                android:paddingHorizontal="14dp">
+
+                <ImageView
+                    android:id="@+id/ivHeaderLogo"
+                    android:layout_width="138dp"
+                    android:layout_height="38dp"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="fitStart"
+                    android:src="@drawable/tv_banner"
+                    app:layout_constraintBottom_toTopOf="@id/tvSubtitle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_chainStyle="packed" />
+
+                <TextView
+                    android:id="@+id/tvSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="by Frandi Agustian"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/ivHeaderLogo"
+                    app:layout_constraintTop_toBottomOf="@id/ivHeaderLogo" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnTopQr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_btn_purple"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="QR Remote"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/btnTopUpdate"
+                    app:layout_constraintEnd_toStartOf="@id/tvClock"
+                    app:layout_constraintTop_toTopOf="@id/btnTopUpdate" />
+
+                <TextView
+                    android:id="@+id/tvClock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:text="22:00:00"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="@id/btnTopUpdate"
+                    app:layout_constraintEnd_toStartOf="@id/btnTopDonate"
+                    app:layout_constraintTop_toTopOf="@id/btnTopUpdate" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnTopDonate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_btn_donate"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="☕ Donasi"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_gold"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="@id/btnTopUpdate"
+                    app:layout_constraintEnd_toStartOf="@id/btnTopUpdate"
+                    app:layout_constraintTop_toTopOf="@id/btnTopUpdate" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnTopUpdate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tv_card"
+                    android:drawableStart="@drawable/ic_update_cloud"
+                    android:drawablePadding="6dp"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="Update"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvTopVersion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="v1.0.3"
+                    android:textColor="@color/text_muted"
+                    android:textSize="9sp"
+                    app:layout_constraintEnd_toEndOf="@id/btnTopUpdate"
+                    app:layout_constraintStart_toStartOf="@id/btnTopUpdate"
+                    app:layout_constraintTop_toBottomOf="@id/btnTopUpdate" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Middle Content + Right Queue Panel -->
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
                 android:layout_weight="1"
-                android:orientation="vertical"
-                android:paddingEnd="14dp">
+                android:orientation="horizontal"
+                android:padding="14dp">
 
-                <!-- Top Search Bar -->
+                <!-- Center Workspace -->
                 <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginBottom="12dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <EditText
-                        android:id="@+id/etSearch"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_tv_card"
-                        android:focusable="true"
-                        android:hint="@string/search_hint"
-                        android:imeOptions="actionSearch"
-                        android:inputType="text"
-                        android:maxLines="1"
-                        android:paddingHorizontal="16dp"
-                        android:textColor="@color/text_primary"
-                        android:textColorHint="@color/text_muted"
-                        android:textSize="14sp" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnSearchGo"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_btn_purple"
-                        android:focusable="true"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:paddingHorizontal="18dp"
-                        android:text="Cari"
-                        android:textAllCaps="false"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Home View (Hero + Categories) -->
-                <ScrollView
-                    android:id="@+id/homeContainer"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:scrollbars="none">
+                    android:orientation="vertical"
+                    android:paddingEnd="14dp">
 
+                    <!-- Top Search Bar -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_height="44dp"
+                        android:layout_marginBottom="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <!-- Hero Banner -->
+                        <EditText
+                            android:id="@+id/etSearch"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_tv_card"
+                            android:focusable="true"
+                            android:hint="@string/search_hint"
+                            android:imeOptions="actionSearch"
+                            android:inputType="text"
+                            android:maxLines="1"
+                            android:paddingHorizontal="16dp"
+                            android:textColor="@color/text_primary"
+                            android:textColorHint="@color/text_muted"
+                            android:textSize="14sp" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnSearchGo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_btn_purple"
+                            android:focusable="true"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:paddingHorizontal="18dp"
+                            android:text="Cari"
+                            android:textAllCaps="false"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Home View (Hero + Categories) -->
+                    <ScrollView
+                        android:id="@+id/homeContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:scrollbars="none">
+
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_hero_banner"
-                            android:orientation="horizontal"
-                            android:padding="16dp">
+                            android:orientation="vertical">
 
+                            <!-- Hero Banner (juga menampung mini-video saat musik berjalan di Beranda) -->
                             <LinearLayout
-                                android:layout_width="0dp"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_gravity="center_vertical"
-                                android:layout_weight="1"
-                                android:orientation="vertical">
+                                android:background="@drawable/bg_hero_banner"
+                                android:orientation="horizontal"
+                                android:padding="16dp">
 
-                                <TextView
-                                    android:layout_width="wrap_content"
+                                <LinearLayout
+                                    android:layout_width="0dp"
                                     android:layout_height="wrap_content"
-                                    android:text="Selamat Datang di Ex-Vocal Karaoke"
-                                    android:textColor="@color/text_primary"
-                                    android:textSize="20sp"
-                                    android:textStyle="bold" />
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="6dp"
-                                    android:text="Silahkan ketik Nama Penyanyi atau Judul Lagu Favorit Anda"
-                                    android:textColor="#CBD5E1"
-                                    android:textSize="13sp" />
+                                    <TextView
+                                        android:id="@+id/tvHeroTitle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Selamat Datang di Ex-Vocal Karaoke"
+                                        android:textColor="@color/text_primary"
+                                        android:textSize="20sp"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:id="@+id/tvHeroSub"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="6dp"
+                                        android:text="Silahkan ketik Nama Penyanyi atau Judul Lagu Favorit Anda"
+                                        android:textColor="#CBD5E1"
+                                        android:textSize="13sp" />
+                                </LinearLayout>
+
+                                <FrameLayout
+                                    android:id="@+id/heroRightContainer"
+                                    android:layout_width="176dp"
+                                    android:layout_height="100dp"
+                                    android:layout_gravity="center_vertical"
+                                    android:layout_marginStart="14dp"
+                                    android:focusable="true">
+
+                                    <LinearLayout
+                                        android:id="@+id/heroDefaultBrand"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:gravity="center"
+                                        android:orientation="vertical">
+
+                                        <ImageView
+                                            android:layout_width="150dp"
+                                            android:layout_height="80dp"
+                                            android:contentDescription="@string/app_name"
+                                            android:scaleType="centerCrop"
+                                            android:src="@drawable/tv_banner" />
+
+                                        <TextView
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:text="by Frandi Agustian"
+                                            android:textColor="@color/accent_cyan"
+                                            android:textSize="10sp"
+                                            android:textStyle="bold" />
+                                    </LinearLayout>
+
+                                    <FrameLayout
+                                        android:id="@+id/heroVideoSlot"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="#000000"
+                                        android:visibility="gone" />
+                                </FrameLayout>
                             </LinearLayout>
 
-                            <LinearLayout
+                            <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_gravity="center_vertical"
-                                android:layout_marginStart="14dp"
-                                android:gravity="center_horizontal"
-                                android:orientation="vertical">
+                                android:layout_marginTop="14dp"
+                                android:layout_marginBottom="8dp"
+                                android:text="Mau nyanyi apa hari ini? (Kategori Lagu)"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
 
-                                <ImageView
-                                    android:layout_width="160dp"
-                                    android:layout_height="90dp"
-                                    android:contentDescription="@string/app_name"
-                                    android:scaleType="centerCrop"
-                                    android:src="@drawable/tv_banner" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginTop="4dp"
-                                    android:text="by Frandi Agustian"
-                                    android:textColor="@color/accent_cyan"
-                                    android:textSize="11sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvCategories"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:nestedScrollingEnabled="false" />
                         </LinearLayout>
+                    </ScrollView>
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="14dp"
-                            android:layout_marginBottom="8dp"
-                            android:text="Mau nyanyi apa hari ini? (Kategori Lagu)"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                    <!-- Search / Category / Song List View -->
+                    <LinearLayout
+                        android:id="@+id/listContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:visibility="gone">
 
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rvCategories"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:nestedScrollingEnabled="false" />
-                    </LinearLayout>
-                </ScrollView>
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingBottom="8dp">
 
-                <!-- Search / Category / Song List View -->
+                            <TextView
+                                android:id="@+id/tvListTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Hasil Pencarian"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <ProgressBar
+                                android:id="@+id/pbSearchLoading"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="8dp"
+                                android:indeterminateTint="@color/accent_pink"
+                                android:visibility="gone" />
+
+                            <androidx.appcompat.widget.AppCompatButton
+                                android:id="@+id/btnBackHome"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:background="@drawable/bg_tv_card"
+                                android:drawableStart="@drawable/ic_arrow_back"
+                                android:drawablePadding="6dp"
+                                android:focusable="true"
+                                android:minWidth="0dp"
+                                android:minHeight="0dp"
+                                android:paddingHorizontal="12dp"
+                                android:text="Kembali"
+                                android:textAllCaps="false"
+                                android:textColor="@color/text_primary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvSongs"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/tvEmptyList"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:padding="24dp"
+                            android:text="Belum ada lagu."
+                            android:textColor="@color/text_secondary"
+                            android:textSize="15sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Right Queue Panel ("Antrian Putar") -->
                 <LinearLayout
-                    android:id="@+id/listContainer"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
+                    android:id="@+id/rightQueuePanel"
+                    android:layout_width="260dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_tv_card"
                     android:orientation="vertical"
-                    android:visibility="gone">
+                    android:padding="12dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -362,227 +455,538 @@
                         android:paddingBottom="8dp">
 
                         <TextView
-                            android:id="@+id/tvListTitle"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Hasil Pencarian"
+                            android:text="☰ Antrian Putar"
                             android:textColor="@color/text_primary"
-                            android:textSize="16sp"
+                            android:textSize="14sp"
                             android:textStyle="bold" />
 
-                        <ProgressBar
-                            android:id="@+id/pbSearchLoading"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_marginEnd="8dp"
-                            android:indeterminateTint="@color/accent_pink"
-                            android:visibility="gone" />
-
-                        <androidx.appcompat.widget.AppCompatButton
-                            android:id="@+id/btnBackHome"
+                        <TextView
+                            android:id="@+id/tvQueueCountBadge"
                             android:layout_width="wrap_content"
-                            android:layout_height="32dp"
-                            android:background="@drawable/bg_tv_card"
-                            android:drawableStart="@drawable/ic_arrow_back"
-                            android:drawablePadding="6dp"
-                            android:focusable="true"
-                            android:minWidth="0dp"
-                            android:minHeight="0dp"
-                            android:paddingHorizontal="12dp"
-                            android:text="Kembali"
-                            android:textAllCaps="false"
-                            android:textColor="@color/text_primary"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:layout_height="wrap_content"
+                            android:background="#2A2F5A"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="3dp"
+                            android:text="0 Lagu"
+                            android:textColor="@color/accent_cyan"
+                            android:textSize="11sp" />
                     </LinearLayout>
 
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvSongs"
+                    <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="0dp"
-                        android:layout_weight="1" />
+                        android:layout_weight="1">
 
-                    <TextView
-                        android:id="@+id/tvEmptyList"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:padding="24dp"
-                        android:text="Belum ada lagu."
-                        android:textColor="@color/text_secondary"
-                        android:textSize="15sp"
-                        android:visibility="gone" />
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvQueue"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:id="@+id/emptyQueueState"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="♪"
+                                android:textColor="@color/accent_purple"
+                                android:textSize="42sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
+                                android:text="Antrian kosong.\nTambahkan lagu dari pencarian."
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnQueueClear"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_tv_card"
+                        android:focusable="true"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:text="🗑 Kosongkan"
+                        android:textAllCaps="false"
+                        android:textColor="#C084FC"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Right Queue Panel ("Antrian Putar") -->
+            <!-- Bottom Mini-Player Bar (Tombol Play/Pause, Stop, Next seragam!) -->
             <LinearLayout
-                android:id="@+id/rightQueuePanel"
-                android:layout_width="260dp"
-                android:layout_height="match_parent"
-                android:background="@drawable/bg_tv_card"
-                android:orientation="vertical"
-                android:padding="12dp">
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@color/bg_secondary"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp">
+
+                <TextView
+                    android:id="@+id/tvMiniStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="#2A2F5A"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="Standby"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingBottom="8dp">
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
                     <TextView
-                        android:layout_width="0dp"
+                        android:id="@+id/tvMiniTitle"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="☰ Antrian Putar"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Belum ada lagu dipilih"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/tvQueueCountBadge"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tvMiniSub"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="#2A2F5A"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="3dp"
-                        android:text="0 Lagu"
-                        android:textColor="@color/accent_cyan"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Cari lagu untuk mulai bernyanyi"
+                        android:textColor="@color/text_secondary"
                         android:textSize="11sp" />
                 </LinearLayout>
 
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1">
-
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvQueue"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
-
-                    <LinearLayout
-                        android:id="@+id/emptyQueueState"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="♪"
-                            android:textColor="@color/accent_purple"
-                            android:textSize="42sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:gravity="center"
-                            android:text="Antrian kosong.\nTambahkan lagu dari pencarian."
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </FrameLayout>
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnMiniPlay"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_btn_circle_purple"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="▶"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnQueueClear"
+                    android:id="@+id/btnMiniStop"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_btn_circle_purple"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="⏹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnMiniNext"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_btn_circle_purple"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="⏭"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Fullscreen Player Layer (Seamless transition to/from Beranda) -->
+    <FrameLayout
+        android:id="@+id/fullscreenPlayerLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:keepScreenOn="true"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/fullscreenVideoSlot"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Custom HTML5 Fullscreen Container -->
+        <FrameLayout
+            android:id="@+id/customFullscreenContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#000000"
+            android:visibility="gone" />
+
+        <!-- Synced Lyrics Overlay (for local MP3/LRC) -->
+        <LinearLayout
+            android:id="@+id/lyricsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="48dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="48dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvLyricPrev"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:shadowColor="#000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="6"
+                android:textColor="@color/lyric_inactive"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tvLyricCurrent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="6dp"
+                android:gravity="center"
+                android:shadowColor="#000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="8"
+                android:textColor="@color/lyric_active"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvLyricNext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:shadowColor="#000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="6"
+                android:textColor="@color/lyric_inactive"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Pause Queue Overlay -->
+        <LinearLayout
+            android:id="@+id/pauseQueueOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#CC0A0B1A"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="28dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⏸ Dijeda — Antrian Lagu"
+                android:textColor="@color/text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPausedSongName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="14dp"
+                android:text="Judul Lagu"
+                android:textColor="@color/accent_cyan"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="580dp"
+                android:layout_height="220dp"
+                android:background="@drawable/bg_tv_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvPauseQueue"
                     android:layout_width="match_parent"
-                    android:layout_height="36dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tvPauseQueueEmpty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:padding="20dp"
+                    android:text="Antrian lagu masih kosong. Tekan Back untuk mencari lagu."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPauseResume"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_btn_purple"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="20dp"
+                    android:text="▶ Lanjutkan"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPauseNext"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="10dp"
                     android:background="@drawable/bg_tv_card"
                     android:focusable="true"
                     android:minWidth="0dp"
                     android:minHeight="0dp"
-                    android:text="🗑 Kosongkan"
+                    android:paddingHorizontal="16dp"
+                    android:text="⏭ Berikutnya"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPauseSearch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_tv_card"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="🔍 Cari Lagu"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="13sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPauseExit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_tv_card"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Beranda"
                     android:textAllCaps="false"
                     android:textColor="#C084FC"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textSize="13sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Bottom Mini-Player Bar -->
+        <!-- Back 1x Overlay: Kolom Pencarian di Atas + Sidebar Antrian Lagu -->
         <LinearLayout
+            android:id="@+id/backSidebarOverlay"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:background="@color/bg_secondary"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="14dp">
-
-            <TextView
-                android:id="@+id/tvMiniStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="#2A2F5A"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="3dp"
-                android:text="Standby"
-                android:textColor="@color/accent_cyan"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+            android:layout_height="match_parent"
+            android:background="#D90A0B1A"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:visibility="gone">
 
             <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginBottom="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/tvMiniTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
+                <EditText
+                    android:id="@+id/etPlayerSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tv_card"
+                    android:focusable="true"
+                    android:hint="Cari lagu YouTube (cth: Rhoma Irama)..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
                     android:maxLines="1"
-                    android:text="Belum ada lagu dipilih"
+                    android:paddingHorizontal="16dp"
                     android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
+                    android:textSize="14sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPlayerSearchGo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_btn_purple"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="Cari"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvMiniSub"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="Cari lagu untuk mulai bernyanyi"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnOverlayPlayPause"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_tv_card"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="⏯ Play/Pause"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnOverlayClose"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_tv_card"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="Tutup"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="12sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnOverlayExitHome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_tv_card"
+                    android:focusable="true"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="12dp"
+                    android:text="Beranda"
+                    android:textAllCaps="false"
+                    android:textColor="#C084FC"
+                    android:textSize="12sp" />
             </LinearLayout>
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnMiniPlay"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginHorizontal="8dp"
-                android:background="@drawable/bg_btn_circle_purple"
-                android:focusable="true"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:text="▶"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
 
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btnMiniNext"
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:background="@drawable/bg_tv_card"
-                android:focusable="true"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:paddingHorizontal="12dp"
-                android:text="⏭ Next"
-                android:textAllCaps="false"
-                android:textColor="@color/text_primary"
-                android:textSize="12sp" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingBottom="8dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Hasil Pencarian :"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <ProgressBar
+                            android:id="@+id/pbPlayerSearch"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:indeterminateTint="@color/accent_pink"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvPlayerSearchResults"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="280dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_tv_card"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/tvSidebarQueueHeader"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp"
+                        android:text="☰ Antrian Lagu (0)"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvSidebarQueue"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
-</LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/playerLoading"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/accent_cyan"
+            android:visibility="gone" />
+    </FrameLayout>
+</FrameLayout>

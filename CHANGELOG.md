@@ -1,5 +1,16 @@
 # Changelog Ex-Vocal
 
+## v1.0.3 (2026-12-29)
+- **Pemutar Berkelanjutan (Seamless Beranda & Fullscreen)**:
+  - Tombol `Beranda` saat memutar lagu tidak lagi mematikan musik; video tetap berjalan dan tampil di kolom Selamat Datang pada Beranda, serta otomatis mengosongkan kolom pencarian.
+  - Mini-player di bawah menampilkan tombol `Play/Pause`, `Stop`, dan `Next` dengan bentuk dan warna seragam.
+  - Peningkatan penghapusan header YouTube & auto-unmute pada pemutaran WebView.
+- **Dialog & Tombol**:
+  - Tombol `OK` / `Tutup` pada dialog `Update`, `Donasi`, dan `QR Remote` berwarna putih agar kontras dan jelas.
+  - Dialog `Donasi` menampilkan QRIS penuh di tengah layar tanpa scroll.
+  - Dialog `QR Remote` dibuat horizontal agar QR Code tidak terpotong di layar HP landscape.
+  - Tombol `+ Antrian` tidak lagi memunculkan pop-up toast.
+
 ## v1.0.2 (2026-12-29)
 - **Tampilan Header & Sidebar**:
   - Menampilkan logo penuh `Ex-Vocal` seukuran Ex-TV di header kiri beserta keterangan `by Frandi Agustian` di bawah logo.
